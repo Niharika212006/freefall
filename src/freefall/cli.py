@@ -1255,7 +1255,8 @@ async def _run_voice_loop(
                         return 2
                     return 0
                 try:
-                    task_text = await asyncio.wait_for(utterances.get(), timeout=0.15)
+                    async with asyncio.timeout(0.15):
+                        task_text = await utterances.get()
                     break
                 except TimeoutError:
                     continue
