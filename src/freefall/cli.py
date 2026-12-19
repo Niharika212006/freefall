@@ -1104,9 +1104,7 @@ async def _voice_start(args, cfg: Config, decider, brain, out):
 _VOICE_EXIT_PHRASES = frozenset({"exit", "quit", "goodbye", "bye", "stop freefall", "close freefall"})
 
 
-async def _try_instant_cli(
-    task_text: str, last_scroll: tuple[int, int] | None, gate, executor, ring, cursor, out
-):
+async def _try_instant_cli(task_text: str, last_scroll: tuple[int, int] | None, gate, executor, ring, cursor, out):
     """Run an instant command (<50 ms, no LLM round-trip) if `task_text` matches."""
     from . import instant
     from .act.mapping import Mapping

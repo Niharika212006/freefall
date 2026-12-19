@@ -70,13 +70,16 @@ def test_cli_loop_runs_multiple_voice_commands_and_exits_on_exit_phrase(tmp_path
     transcribe = AsyncMock(side_effect=["open notepad", "scroll down", "exit"])
     monkeypatch.setattr(audio, "mic_chunks", fake_mic)
     monkeypatch.setattr(audio, "make_stt", lambda *_: SimpleNamespace(name="fake", transcribe=transcribe))
-    monkeypatch.setattr("freefall.tasks.TaskStore", lambda *a, **kw: SimpleNamespace(
-        add=lambda title, activate=False: SimpleNamespace(id=1, title=title, status="active"),
-        done=lambda _id: None,
-        list=lambda _status=None: [],
-        active=lambda: None,
-        close=lambda: None,
-    ))
+    monkeypatch.setattr(
+        "freefall.tasks.TaskStore",
+        lambda *a, **kw: SimpleNamespace(
+            add=lambda title, activate=False: SimpleNamespace(id=1, title=title, status="active"),
+            done=lambda _id: None,
+            list=lambda _status=None: [],
+            active=lambda: None,
+            close=lambda: None,
+        ),
+    )
     monkeypatch.setattr("freefall.telemetry.Telemetry", Mock())
     ran = []
 
@@ -140,7 +143,9 @@ def test_try_instant_cli_runs_without_llm_roundtrip():
     from freefall.types import DisplayGeometry, Frame
 
     ring = FrameRing(4)
-    ring.push(Frame(seq=1, t=0.0, width=1280, height=720, jpeg=b"x", display=DisplayGeometry(1, 0, 0, 1920, 1080, 1.0, True)))
+    ring.push(
+        Frame(seq=1, t=0.0, width=1280, height=720, jpeg=b"x", display=DisplayGeometry(1, 0, 0, 1920, 1080, 1.0, True))
+    )
     gate = SafetyGate(LocalDecider(), live=False, confirmations=False)
     executor = Executor(DryRunBackend(), SessionClock(), live=False)
     logs = []
