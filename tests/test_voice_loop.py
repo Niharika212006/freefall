@@ -11,7 +11,6 @@ from freefall.audio import FakeSTT, VoicePipeline, write_wav
 from freefall.audio.sources import wav_chunks
 from freefall.brain import RunResult
 from freefall.config import Config
-from freefall.decide import Answer
 from freefall.decide.base import Question
 from freefall.decide.local import LocalDecider
 
